@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Website Demo</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.15);
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #eef4ff 0%, #f5f7fb 45%, #fbfdff 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.02;
+      margin: 0;
+    }
+
+    .hero p {
+      margin: 1.5rem auto 0;
+      max-width: 700px;
+      color: #475569;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .hero button {
+      margin-top: 2rem;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.95rem 1.8rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 30px rgba(37, 99, 235, 0.18);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: #64748b;
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    .contact {
+      background: var(--card);
+      border-radius: 30px;
+      max-width: 900px;
+      margin: 2rem auto 4rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact h2 {
+      margin-top: 0;
+    }
+
+    .contact form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      font-size: 1rem;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .contact textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .contact button {
+      width: fit-content;
+      padding: 0.95rem 1.75rem;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .snackbar {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%) translateY(100%);
+      background: #111827;
+      color: #f8fafc;
+      padding: 1rem 1.4rem;
+      border-radius: 999px;
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+      z-index: 20;
+    }
+
+    .snackbar.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media(max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Pages Demo</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p style="font-weight: 600; color: #2563eb; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 1rem;">Modern landing page</p>
+      <h1>Build a simple website with HTML, CSS, and JavaScript</h1>
+      <p>Fast, responsive, and easy to customize. Preview the core sections, interactive form validation, and polished styling—all in one single page.</p>
+      <button id="learnBtn">Learn More</button>
+    </section>
+
+    <section class="cards" id="features">
+      <article class="card">
+        <h2>Responsive design</h2>
+        <p>The page adapts to desktop and mobile screens using flexible layout patterns and typographic scaling.</p>
+      </article>
+      <article class="card">
+        <h2>Clean styling</h2>
+        <p>Soft gradients, smooth shadows, and a modern card layout make the website feel polished and approachable.</p>
+      </article>
+      <article class="card">
+        <h2>Interactive behavior</h2>
+        <p>JavaScript adds an interactive button, scroll navigation, and a notification when the contact form is submitted.</p>
+      </article>
+    </section>
+
+    <section class="cards" id="about">
+      <article class="card">
+        <h2>Simple structure</h2>
+        <p>The entire website is built as a single HTML page, making it easy to edit and extend for a portfolio or demo site.</p>
+      </article>
+      <article class="card">
+        <h2>Easy to customize</h2>
+        <p>Change the colors, text, icons, or layout to make this template match your brand or project in minutes.</p>
+      </article>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact us</h2>
+      <p>Send a quick message and see how the form responds using JavaScript validation.</p>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Your name" required />
+        <input type="email" id="email" placeholder="Your email" required />
+        <textarea id="message" placeholder="Your message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="snackbar" id="snackbar">Thanks! Your message has been sent.</div>
+
+  <script>
+    document.getElementById('learnBtn').addEventListener('click', function () {
+      document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const snackbar = document.getElementById('snackbar');
+
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        showSnackbar('Please complete all fields before sending.');
+        return;
+      }
+
+      if (!email.includes('@') || !email.includes('.')) {
+        showSnackbar('Please enter a valid email address.');
+        return;
+      }
+
+      contactForm.reset();
+      showSnackbar('Thanks! Your message has been sent.');
+    });
+
+    function showSnackbar(text) {
+      snackbar.textContent = text;
+      snackbar.classList.add('show');
+      clearTimeout(window.snackbarTimer);
+      window.snackbarTimer = setTimeout(function () {
+        snackbar.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
